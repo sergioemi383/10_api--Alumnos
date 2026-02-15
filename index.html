@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>VUE</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/estilos.css" />
+    <!--script src="https://unpkg.com/axios@1.13.2/dist/axios.min.js"></script>-->
+</head>
+<body>
+    <header class="bg-success text-center text-white">
+        <span class="h2">VUE</span>
+    </header>
+    <section class="container-fluid text-center" id="contenedor">
+        <div class="row">
+            <h2 class="col-12">Usuarios</h2>
+            <div class="card col-2 p-3 mt-3" v-for="personaje in personajesFiltrados" :key="personaje.id" class="col-md-6 offset-md-3">
+                <img class="card-img-top" :src="personaje.image" :title="personaje.name">
+                <div class="card-body">
+                    <h5 class="card-title">{{personaje.name}}</h5>
+                    <p class="card-text">Ki: {{personaje.ki}}</p>
+                    <h5 class="card-title">Raza: {{personaje.race}}</h5>
+                    <a href="#" class="btn btn-primary" @click.prevent="verDetalle(personaje)">Ver mas...</a>
+                </div>
+            </div>
+        </div>
+        <div class="container d-flex justify-content-between">
+            <button class="btn btn-dark" @click="filtrarPorCategoria('Todos')">Todos</button>
+            <button class="btn btn-warning" @click="filtrarPorCategoria('Saiyan')">Saiyan</button>
+            <button class="btn btn-info" @click="filtrarPorCategoria('Human')">Human</button>
+            <button class="btn btn-success" @click="filtrarPorCategoria('Namekian')">Namekian</button>
+            <button class="btn btn-danger" @click="filtrarPorCategoria('Android')">Android</button>
+        </div>
+    </section>
+    <div class="bg-dark text-center text-white mt-4">
+        <span class="h2">Frameworks</span>
+    </div>
+    <script src="js/vue3.js"></script>
+    <script src="js/axios.min.js"></script>
+    <script src="js/funciones.js"></script>
+</body>
+</html>
